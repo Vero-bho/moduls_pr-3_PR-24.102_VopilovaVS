@@ -20,6 +20,7 @@ namespace pr_3.Models
         public string Login { get; set; }
         public string PasswordHash { get; set; }
         public int RoleId { get; set; }
+        public string Patronymic { get; set; }
     
         public virtual Roles Roles { get; set; }
     }

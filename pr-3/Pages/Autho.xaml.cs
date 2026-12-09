@@ -29,7 +29,7 @@ namespace pr_3.Pages
         private DateTime lockoutEndTime = DateTime.MinValue;
 
         private const int MaxAttempts = 3;
-        private const int LockoutSeconds = 30;
+        private const int LockoutSeconds = 5;
         public Autho()
         {
             InitializeComponent();
@@ -134,12 +134,28 @@ namespace pr_3.Pages
 
         private void btnEnterGuests_Click(object sender, RoutedEventArgs e)
         {
+            if (!IsWorkingTime())
+            {
+                MessageBox.Show("Доступ запрещен. Рабочее время системы: с 10:00 до 19:00",
+                                "Отказ в доступе", MessageBoxButton.OK, MessageBoxImage.Stop);
+                return;
+            }
+
             NavigationService.Navigate(new Client(null, "Гость"));
         }
 
         private void btnRegisterPage_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new Register());
+        }
+
+        private bool IsWorkingTime()
+        {
+            TimeSpan now = DateTime.Now.TimeOfDay;
+            TimeSpan startWork = new TimeSpan(10, 0, 0);
+            TimeSpan endWork = new TimeSpan(19, 0, 0);
+            return now >= startWork && now <= endWork;
+
         }
 
         private void btnEnter_Click(object sender, RoutedEventArgs e)
@@ -164,6 +180,18 @@ namespace pr_3.Pages
                     RegisterFailedAttempt(login, "Неверная CAPTCHA", regenerateCaptcha: true);
                     return;
                 }
+            }
+
+            if (!IsWorkingTime())
+            {
+                MessageBox.Show("Доступ запрещен. Рабочее время системы: с 10:00 до 19:00",
+                                "Отказ в доступе", MessageBoxButton.OK, MessageBoxImage.Stop);
+
+                using (var context = new MiningMetallurgyPlantEntities1())
+                {
+                    WriteLoginHistory(context, login, false, "Попытка входа в нерабочее время");
+                }
+                return;
             }
 
             string hashedPassword = PasswordHasher.GetHash(password);
@@ -207,7 +235,7 @@ namespace pr_3.Pages
             if (regenerateCaptcha || gridCaptcha.Visibility != Visibility.Visible)
                 GenerateCaptcha();
             else
-                GenerateCaptcha(); 
+                GenerateCaptcha();
             txtBoxCaptcha.Clear();
             psbPassword.Clear();
             txtPasswordVisible.Clear();

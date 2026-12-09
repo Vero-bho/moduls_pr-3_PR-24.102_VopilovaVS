@@ -6,25 +6,63 @@
       xmlns:local="clr-namespace:pr_3.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="Client">
+      Title="Client"
+      Background="White"
+      Unloaded="Page_Unloaded">
 
     <Grid Background="White">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Grid.Row="0"
-                   Text="Страница клиента"
+        <TextBlock x:Name="txtGreeting" 
+                   Grid.Row="0"
+                   Text="Загрузка..."
                    FontFamily="Comic Sans MS"
-                   FontSize="20"
+                   FontSize="22"
+                   FontWeight="Bold"
                    HorizontalAlignment="Center"
-                   Margin="0,20,0,0"/>
+                   Margin="0,30,0,10"/>
 
-        <Button Grid.Row="1"
-                Content="Выйти"
+        <Border Grid.Row="1" 
+                Background="#F5F5F5" 
+                BorderBrush="LightGray" 
+                BorderThickness="1" 
+                CornerRadius="5" 
+                Padding="10" 
                 HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Click="btnExit_Click"/>
+                Margin="0,0,0,20">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Текущее время: " FontFamily="Comic Sans MS" FontSize="14"/>
+                <TextBlock x:Name="txtCurrentTime" FontFamily="Comic Sans MS" FontSize="14" FontWeight="Bold" Margin="0,0,15,0"/>
+
+                <TextBlock Text="До конца смены: " FontFamily="Comic Sans MS" FontSize="14"/>
+                <TextBlock x:Name="txtCountdown" Foreground="#D32F2F" FontFamily="Comic Sans MS" FontSize="14" FontWeight="Bold"/>
+            </StackPanel>
+        </Border>
+
+        <TextBlock x:Name="txtRole" 
+                   Grid.Row="2"
+                   Text="Роль: ..."
+                   FontFamily="Comic Sans MS" 
+                   FontSize="16" 
+                   Foreground="Gray"
+                   HorizontalAlignment="Center"/>
+
+        <Button Grid.Row="4"
+                x:Name="btnLogout"
+                Content="Выйти"
+                FontFamily="Comic Sans MS"
+                FontSize="16"
+                Width="150"
+                Height="40"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Margin="0,0,0,30"
+                Click="btnLogout_Click"/>
     </Grid>
 </Page>
